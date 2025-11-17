@@ -1,0 +1,16 @@
+{
+  "name": "linux-log-manager",
+  "version": "1.0.0",
+  "description": "图形化工具：批量查看并下载 Linux 当前日志与历史 .log.zip 压缩日志",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "node-ssh": "^13.0.0",
+    "adm-zip": "^0.5.12"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0"
+  }
+}

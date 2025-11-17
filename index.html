@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Linux 日志管理器</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 20px; max-width: 950px; margin: 0 auto; }
+        h2 { color: #2c3e50; text-align: center; }
+        .section { margin-bottom: 25px; padding: 15px; border: 1px solid #eee; border-radius: 8px; background: #fafafa; }
+        label { display: block; margin-top: 12px; font-weight: bold; color: #34495e; }
+        input, select, textarea, button {
+            width: 100%; padding: 10px; margin-top: 6px;
+            border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box;
+        }
+        textarea { resize: vertical; min-height: 80px; }
+        .btn-group { display: flex; gap: 12px; margin-top: 20px; }
+        .btn-group button {
+            flex: 1; font-size: 16px; font-weight: bold; cursor: pointer;
+            padding: 12px; border: none; border-radius: 6px;
+        }
+        #btn-current { background: #3498db; color: white; }
+        #btn-historical { background: #2ecc71; color: white; }
+        #btn-current:hover { background: #2980b9; }
+        #btn-historical:hover { background: #27ae60; }
+        #result {
+            margin-top: 25px; padding: 15px;
+            background: #f8f9fa; border: 1px solid #e9ecef;
+            border-radius: 6px; white-space: pre-wrap;
+            max-height: 400px; overflow: auto;
+            font-family: Consolas, monospace; font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<h2>🐧 Linux 日志批量管理工具 (.log.zip 支持)</h2>
+
+<div class="section">
+    <label>服务器列表（每行一个或逗号分隔）:
+        <textarea id="host" placeholder="192.168.1.10&#10;192.168.1.11, prod-server" >172.16.10.220</textarea>
+    </label>
+    <label>环境:
+        <select id="envSelect">
+            <option value="PRD">PRD</option>
+            <option value="UAT">UAT</option>
+        </select>
+    </label>
+    <label>用户名: <input id="username" type="text" value="root"></label>
+    <label>密码: <input id="password" type="password"></label>
+    <label>本地保存路径: <input id="localPath" type="text" value="C:\logs"></label>
+</div>
+
+<div class="section">
+    <h3>📌 查看当前日志（如 product.log）</h3>
+    <label>日志目录:
+        <select id="currentLogDir">
+            <option value="/var/logs/jems">/var/logs/jems</option>
+            <option value="/var/logs/mall">/var/logs/mall</option>
+        </select>
+    </label>
+    <label>日志文件名:
+        <select id="currentLogFile"></select>
+    </label>
+    <label>搜索关键词: <input id="currentSearchKey" type="text" placeholder="TKTR2025111000001446"></label>
+    <button id="btn-current" onclick="viewCurrentLogs()">👀 查看并下载当前日志</button>
+</div>
+
+<div class="section">
+    <h3>📦 查看历史压缩日志（支持 .log.zip）</h3>
+    <label>远程日志根目录:
+        <select id="logRoot">
+            <option value="/var/logs/jems">/var/logs/jems</option>
+            <option value="/var/logs/mall">/var/logs/mall</option>
+        </select>
+    </label>
+    <label>日志日期（年-月-日）:
+        <input type="date" id="logDate">
+    </label>
+    <label>日志类型（文件前缀）:
+        <select id="logType"></select>
+    </label>
+    <label>搜索关键词: <input id="historicalSearchKey" type="text" placeholder="TKTR2025111000001446"></label>
+    <button id="btn-historical" onclick="searchHistoricalLogs()">🔍 下载并解压历史日志</button>
+</div>
+
+<div id="result">准备就绪...</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>
